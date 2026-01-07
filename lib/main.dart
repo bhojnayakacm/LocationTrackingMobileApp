@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:provider/provider.dart';
+import 'config/salesforce_config.dart';
 import 'providers/app_state_provider.dart';
 import 'screens/home_screen.dart';
 
@@ -11,6 +13,17 @@ import 'screens/home_screen.dart';
 void main() async {
   // Ensure Flutter bindings are initialized
   WidgetsFlutterBinding.ensureInitialized();
+
+  // Load environment variables from .env file
+  // This MUST happen before any config access
+  await dotenv.load(fileName: '.env');
+
+  // Validate configuration
+  if (!SalesforceConfig.isConfigured) {
+    final missing = SalesforceConfig.validateConfig();
+    debugPrint('WARNING: Missing Salesforce configuration: $missing');
+    debugPrint('Please check your .env file. See .env.example for reference.');
+  }
 
   // Lock orientation to portrait
   await SystemChrome.setPreferredOrientations([

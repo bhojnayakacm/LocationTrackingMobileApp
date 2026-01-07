@@ -52,14 +52,14 @@ linux/flutter/generated_plugins.cmake
 
 # Sensitive data - NEVER COMMIT
 **/secrets/
-*.env
 credentials.json
 
 # ============================================
-# SALESFORCE CREDENTIALS - CRITICAL!
+# ENVIRONMENT FILES - CRITICAL!
 # ============================================
-# The actual config file with real credentials
-lib/config/salesforce_config.dart
+# The actual .env file with real credentials
+.env
+*.env.local
 
 # Keep the example template for reference
-!lib/config/salesforce_config.dart.example
+!.env.example
