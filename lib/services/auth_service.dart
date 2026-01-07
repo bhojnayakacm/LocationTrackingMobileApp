@@ -26,10 +26,10 @@ class AuthService {
   // ============================================
   // Configuration loaded from lib/config/salesforce_config.dart
 
-  static const String clientId = SalesforceConfig.clientId;
-  static const String clientSecret = SalesforceConfig.clientSecret;
-  static const String redirectUri = SalesforceConfig.redirectUri;
-  static const String loginUrl = SalesforceConfig.loginUrl;
+  static final String clientId = SalesforceConfig.clientId;
+  static final String clientSecret = SalesforceConfig.clientSecret;
+  static final String redirectUri = SalesforceConfig.redirectUri;
+  static final String loginUrl = SalesforceConfig.loginUrl;
 
   // Storage keys
   static const String _keyAccessToken = 'sf_access_token';
