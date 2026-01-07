@@ -1,0 +1,73 @@
+/// Salesforce Configuration
+///
+/// SETUP INSTRUCTIONS:
+/// 1. Copy this file to 'salesforce_config.dart' (same directory)
+/// 2. Replace the placeholder values with your actual Salesforce credentials
+/// 3. NEVER commit salesforce_config.dart to git (it's in .gitignore)
+///
+/// To get these values:
+/// 1. Go to Salesforce Setup > Apps > App Manager
+/// 2. Create a new Connected App (or use existing)
+/// 3. Enable OAuth Settings
+/// 4. Set Callback URL to: exectracker://oauth-callback
+/// 5. Select these OAuth Scopes:
+///    - Access the identity URL service (id)
+///    - Perform requests at any time (refresh_token, offline_access)
+///    - Access and manage your data (api)
+/// 6. Save and wait 2-10 minutes for activation
+/// 7. Click "Manage Consumer Details" to get credentials
+class SalesforceConfig {
+  // ============================================
+  // REPLACE THESE WITH YOUR CONNECTED APP VALUES
+  // ============================================
+
+  /// Consumer Key from Connected App
+  static const String clientId = 'YOUR_CONSUMER_KEY_HERE';
+
+  /// Consumer Secret from Connected App
+  static const String clientSecret = 'YOUR_CONSUMER_SECRET_HERE';
+
+  /// OAuth Callback URL (must match Connected App settings)
+  static const String redirectUri = 'exectracker://oauth-callback';
+
+  /// Salesforce Login URL
+  /// Use 'https://login.salesforce.com' for Production
+  /// Use 'https://test.salesforce.com' for Sandbox
+  static const String loginUrl = 'https://login.salesforce.com';
+
+  /// Helper getter to construct the full Authorization URL
+  static String get authUrl => '$loginUrl/services/oauth2/authorize';
+
+  /// Helper getter to construct the full Token URL
+  static String get tokenUrl => '$loginUrl/services/oauth2/token';
+
+  /// API Endpoint for location data
+  /// This should match your Apex REST endpoint
+  static const String locationApiEndpoint = '/services/apexrest/execLocations/';
+
+  // ============================================
+  // Tracking Configuration
+  // ============================================
+
+  /// How often to capture GPS location (in minutes)
+  /// Minimum enforced: 10 seconds (safety floor)
+  static const int locationIntervalMinutes = 1;
+
+  /// How often to sync with Salesforce (in minutes)
+  /// Minimum enforced: 30 seconds (safety floor)
+  static const int syncIntervalMinutes = 5;
+
+  /// Minimum distance (meters) to record a new location
+  /// Helps reduce noise when stationary
+  /// Set to 0.0 to record every location
+  static const double minimumDistanceMeters = 10.0;
+
+  /// Maximum records to sync in a single batch
+  static const int syncBatchSize = 50;
+
+  /// Days to keep synced records before cleanup
+  static const int retentionDays = 7;
+
+  /// Maximum retry attempts before giving up
+  static const int maxRetries = 5;
+}

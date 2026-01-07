@@ -1,0 +1,65 @@
+# Flutter/Dart specific
+.dart_tool/
+.packages
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+*.iml
+pubspec.lock
+
+# Android specific
+android/.gradle/
+android/app/build/
+android/local.properties
+android/key.properties
+*.jks
+*.keystore
+android/app/google-services.json
+
+# iOS specific
+ios/Pods/
+ios/.symlinks/
+ios/Flutter/Flutter.framework
+ios/Flutter/Flutter.podspec
+ios/Runner/GeneratedPluginRegistrant.*
+
+# IDE
+.idea/
+*.ipr
+*.iws
+.vscode/
+
+# macOS
+.DS_Store
+macos/Flutter/GeneratedPluginRegistrant.swift
+
+# Windows
+Thumbs.db
+nul
+NUL
+windows/flutter/generated_plugin_registrant.cc
+windows/flutter/generated_plugin_registrant.h
+windows/flutter/generated_plugins.cmake
+
+# Linux
+linux/flutter/generated_plugin_registrant.cc
+linux/flutter/generated_plugin_registrant.h
+linux/flutter/generated_plugins.cmake
+
+# Generated files
+*.g.dart
+*.freezed.dart
+
+# Sensitive data - NEVER COMMIT
+**/secrets/
+*.env
+credentials.json
+
+# ============================================
+# SALESFORCE CREDENTIALS - CRITICAL!
+# ============================================
+# The actual config file with real credentials
+lib/config/salesforce_config.dart
+
+# Keep the example template for reference
+!lib/config/salesforce_config.dart.example
